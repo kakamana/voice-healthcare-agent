@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "voice-healthcare"
+version = "0.1.0"
+description = "Voice Appointment Booking Agent (non-clinical) with PHI redaction"
+requires-python = ">=3.11"
+dependencies = [
+  "numpy",
+  "pandas",
+  "scikit-learn>=1.4",
+  "matplotlib",
+  "seaborn",
+  "fastapi",
+  "uvicorn[standard]",
+  "pydantic>=2",
+  "joblib",
+  "pyarrow",
+  "python-dateutil",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest",
+  "httpx",
+  "ruff",
+  "jupyterlab",
+  "nbformat",
+]
+prod = [
+  "openai-whisper",
+  "presidio-analyzer",
+  "presidio-anonymizer",
+  "twilio",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
